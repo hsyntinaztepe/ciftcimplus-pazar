@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çok Fonksiyonlu Modern Tarım Uygulaması - Proje Pazarı</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ───────────── HEADER ───────────── -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-icon">
+      <svg viewBox="0 0 24 24" fill="white" width="48" height="48">
+        <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+      </svg>
+    </div>
+    <h1>Çok Fonksiyonlu Modern Tarım Uygulaması</h1>
+    <p class="subtitle">Proje Pazarı</p>
+    <div class="stats-row">
+      <div class="stat-pill">
+        <strong>13</strong>
+        <span>Aktif Model</span>
+      </div>
+      <div class="stat-pill">
+        <strong>1.706</strong>
+        <span>Bitki Türü</span>
+      </div>
+      <div class="stat-pill">
+        <strong>78</strong>
+        <span>Hastalık Sınıfı</span>
+      </div>
+      <div class="stat-pill">
+        <strong>270K+</strong>
+        <span>Tanıma Görüntüsü</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ───────────── NAV / FILTER ───────────── -->
+<nav class="filter-bar">
+  <button class="filter-btn active" data-filter="all">Tümü</button>
+  <button class="filter-btn" data-filter="tanima">🌿 Bitki Tanıma</button>
+  <button class="filter-btn" data-filter="meyve">🍎 Meyveler</button>
+  <button class="filter-btn" data-filter="sebze">🥬 Sebzeler & Tahıllar</button>
+</nav>
+
+<main>
+
+<!-- ─────────── BİTKİ TANIMA ─────────── -->
+<section class="category-section" data-category="tanima">
+  <div class="category-header">
+    <span class="category-emoji">🌿</span>
+    <h2>Bitki Tanıma</h2>
+    <span class="category-count">1.706 tür · Plant Identification</span>
+  </div>
+  <div class="card-grid featured-grid" id="grid-tanima"><!-- JS doldurur --></div>
+</section>
+
+<!-- ─────────── HASTALIK TESPİTİ — bölüm başlığı ─────────── -->
+<div class="section-divider" data-disease-divider>
+  <div class="section-divider-content">
+    <span class="divider-icon">🔬</span>
+    <h2>Bitki Hastalık Tespiti</h2>
+    <span class="divider-sub">12 bitki için özel eğitilmiş YOLOv8 modelleri</span>
+  </div>
+</div>
+
+<!-- ─────────── MEYVELER ─────────── -->
+<section class="category-section" data-category="meyve">
+  <div class="category-header">
+    <span class="category-emoji">🍎</span>
+    <h2>Meyveler</h2>
+    <span class="category-count">6 bitki</span>
+  </div>
+  <div class="card-grid" id="grid-meyve"><!-- JS doldurur --></div>
+</section>
+
+<!-- ─────────── SEBZELER & TAHILLAR ─────────── -->
+<section class="category-section" data-category="sebze">
+  <div class="category-header">
+    <span class="category-emoji">🥬</span>
+    <h2>Sebzeler & Tahıllar</h2>
+    <span class="category-count">6 bitki</span>
+  </div>
+  <div class="card-grid" id="grid-sebze"><!-- JS doldurur --></div>
+</section>
+
+</main>
+
+<!-- ───────────── FOOTER ───────────── -->
+<footer>
+  <p>
+    <strong>CiftcimPlus</strong> — Bitki Tanıma + Hastalık Tespiti
+  </p>
+  <p class="footer-sub">
+    Backend: FastAPI · Frontend: React Native (Expo) · ML: Ultralytics YOLOv8, timm, PyTorch
+  </p>
+  <p class="footer-sub" style="margin-top: 8px;">
+    Veri kaynakları: GBIF · Plantnet · iNetAg · Roboflow Universe (CC BY 4.0 / MIT)
+  </p>
+</footer>
+
+<!-- ───────────── MODAL: TÜM TÜRLER ───────────── -->
+<div id="species-modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div>
+        <h2>🌿 Bitki Tanıma Modeli — Tüm Türler</h2>
+        <p class="modal-sub"><strong id="species-count">1.706</strong> bitki türü · Latince + Türkçe karşılıkları</p>
+      </div>
+      <button class="modal-close" data-close aria-label="Kapat">×</button>
+    </div>
+    <div class="modal-search">
+      <input type="search" id="species-search" placeholder="🔍 Latince veya Türkçe ad ile ara... (örn: 'olea' veya 'zeytin')" autocomplete="off">
+      <span class="search-stats" id="search-stats">1.706 / 1.706</span>
+    </div>
+    <div class="modal-body">
+      <table class="species-table">
+        <thead>
+          <tr>
+            <th class="col-id">#</th>
+            <th>Latince Ad</th>
+            <th>Türkçe Karşılığı</th>
+          </tr>
+        </thead>
+        <tbody id="species-tbody"><!-- JS doldurur --></tbody>
+      </table>
+      <div id="no-results" class="no-results" hidden>Eşleşen tür bulunamadı.</div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="species_data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
